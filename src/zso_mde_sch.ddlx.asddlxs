@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+annotate entity ZSO_C_SCH with
+{
+
+  /* ======== SCHEDULE TABLE ======== */
+
+  @UI.lineItem: [{ position: 10 }]
+  Etenr;
+
+  @UI.lineItem: [{ position: 20 }]
+  Ettyp;
+
+  @UI.lineItem: [{ position: 30 }]
+  Edatu;
+
+  @UI.lineItem: [{ position: 40 }]
+  Bmeng;
+
+  /* Unit via semantics */
+
+  @UI.lineItem: [{ position: 50 }]
+  SchStatus;
+
+  @UI.fieldGroup: [{ qualifier: 'General', position: 60 }]
+  SchText;
+
+  /* ======== ADMIN (OPTIONAL) ======== */
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 10 }]
+  createdby;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 20 }]
+  createdat;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 30 }]
+  lastchangedby;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 40 }]
+  lastchangedat;
+//  
+  
+ 
+  }

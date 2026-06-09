@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "TEST",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "zso"
+  },
+  "ui5AppDetails": {
+    "appId": "so"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_12700FF15629E6C91BC7A2976A8A2A5D6280385A_TM",
+    "semanticObject": "ZSO",
+    "action": "DISPLAY",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_12700FF15629E6C91BC7A2976A8A2A5D6280385A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "zso"
+      }
+    }
+  ]
+}

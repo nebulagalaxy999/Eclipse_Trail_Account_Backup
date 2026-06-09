@@ -1,0 +1,177 @@
+    managed implementation in class zbp_so_i_hdr unique;
+    strict ( 2 );
+    with draft;
+
+    define behavior for ZSO_I_HDR alias Header
+    persistent table zso_hdr_db
+    //with additional save // with this line additionla class - lsc with method save modified gets created
+    draft table zso_hdr_db_d
+    lock master
+    total etag lastchangedat
+    authorization master ( global, instance )
+    etag master locallastchanged
+
+    {
+      create ( authorization : global );
+      update;
+      delete;
+      //-------------------------------------------------------------
+
+      // --- 1. FIELD CONTROL ---
+      field ( numbering : managed, readonly ) OrderUuid;
+
+      validation check_mandatory on save { create; }
+      //determination set_vbeln on save { create; }
+      //  validation validateCustomer on save { field Kunnr; create; }
+      //-------------------------------------------------------------
+
+
+
+
+
+      field ( readonly ) Createdat, Createdby, Lastchangedat, Locallastchanged, lastchangedby;
+      // field ( mandatory :create,mandatory : update ) Kunnr, Waerk ;-- this syntax throws error message even before you click on create
+      field ( mandatory ) Kunnr;
+      // --- 2. ACTIONS ---
+      action ( features : instance, authorization : instance ) approveOrder result [1] $self;
+
+
+      // --- 3. DETERMINATIONS & VALIDATIONS ---
+      determination setInitialHeaderData on modify { create; }
+      determination setSalesOrderNumber on save { create; }
+
+
+      // --- 4. SIDE EFFECTS ---
+      side effects { field Netwr affects entity _HdrtoItem; }
+      association _HdrtoItem { create ( authorization : global ); with draft; }
+
+      // --- 5. DRAFT ACTIONS ---
+      draft action Edit;
+      draft action Activate optimized;
+      draft action Discard;
+      draft action Resume;
+      draft determine action Prepare;
+
+      mapping for zso_hdr_db
+        {
+
+          //cds fields = database fields
+          OrderUuid        = order_uuid;
+          Vbeln            = vbeln;
+          Erdat            = erdat;
+          Auart            = auart;
+          Vkorg            = vkorg;
+          Vtweg            = vtweg;
+          Spart            = spart;
+          OrderStatus      = order_status;
+          OrderText        = order_text;
+          Kunnr            = kunnr;
+          Netwr            = netwr;
+          Waerk            = waerk;
+          createdat        = createdat;
+          createdby        = createdby;
+          lastchangedby    = lastchangedby;
+          lastchangedat    = lastchangedat;
+          locallastchanged = locallastchanged;
+        }
+    }
+
+    define behavior for ZSO_I_ITM alias Item
+    persistent table zso_itm_db
+    draft table zso_itm_db_d
+    lock dependent by _ItmToHdr
+    authorization dependent by _ItmToHdr
+    etag master locallastchanged
+    {
+      update;
+      delete;
+      field ( numbering : managed, readonly ) ItemUuid;
+      field ( readonly ) OrderUuid, Posnr;
+      field ( mandatory ) Matnr, OrderQnty;
+
+      //---------------------------------------------------------------------------------//
+      //  determination calculate_netpr_item on modify { create; update; delete; field netpr;  }
+      // Ensure the Item's Netwr is calculated when quantity changes
+      determination calculate_netpr_item on modify { create; update; delete; field OrderQnty; }
+      // Ensure this fires when the item's individual total changes
+      determination calculateTotalAmount on modify { create; update; delete; field Netwr; }
+
+
+
+
+
+      //  // Determination to aggregate values upward
+      //  determination calculateTotalAmount on modify { field Netwr; }
+
+      //  // Side effect for real-time UI feedback
+      //  side effects { field OrderQnty affects field Netwr; }
+
+
+      association _ItmToHdr { with draft; }
+      association _ItmToSch { create ( authorization : global ); with draft; }
+
+      mapping for zso_itm_db
+        {
+          ItemUuid         = item_uuid;
+          OrderUuid        = order_uuid;
+          vbeln            = vbeln;
+          Posnr            = posnr;
+          Matnr            = matnr;
+          matkl            = matkl;
+          OrderQnty        = order_qnty;
+          meins            = meins;
+          waerk            = waerk;
+          itemtext         = item_text;
+          itemstatus       = item_status;
+          netpr            = netpr;
+          Netwr            = netwr;
+          createdat        = createdat;
+          createdby        = createdby;
+          lastchangedby    = lastchangedby;
+          lastchangedat    = lastchangedat;
+          locallastchanged = locallastchanged;
+        }
+    }
+
+    define behavior for ZSO_I_SCH alias ScheduleLine
+    persistent table zso_sch_db
+    draft table zso_sch_db_d
+    lock dependent by _SchToHdr
+    authorization dependent by _SchToHdr
+    etag master locallastchanged
+    {
+      update;
+      delete;
+
+      field ( numbering : managed, readonly ) SchUuid;
+      field ( readonly ) ItemUuid, orderuuid;
+      field ( mandatory ) Edatu, Bmeng;
+
+      validation validateDeliveryDate on save { field Edatu; create; update; }
+
+      association _SchToItm { with draft; }
+      // Required for 3-level Draft logic to reach the Root Lock Master
+      association _SchToHdr { with draft; }
+
+      mapping for zso_sch_db
+        {
+          SchUuid          = sch_uuid;
+          ItemUuid         = item_uuid;
+          orderuuid        = order_uuid;
+          vbeln            = Vbeln;
+          posnr            = Posnr;
+          etenr            = Etenr;
+          ettyp            = Ettyp;
+          Edatu            = edatu;
+          Bmeng            = bmeng;
+          meins            = meins;
+          SchStatus        = sch_status;
+          SchText          = sch_text;
+          createdat        = createdat;
+          createdby        = createdby;
+          lastchangedby    = lastchangedby;
+          lastchangedat    = lastchangedat;
+          locallastchanged = locallastchanged;
+        }
+
+    }

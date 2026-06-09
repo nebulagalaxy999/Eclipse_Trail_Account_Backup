@@ -1,0 +1,54 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZSO_C_HDR alias Header
+{
+  use create;
+  use update;
+  use delete;
+
+  use action approveOrder;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _HdrtoItem { create; with draft; }
+}
+
+define behavior for ZSO_C_ITM alias Item
+{
+  use update;
+  use delete;
+
+
+
+  //  side effects
+  //  { field Netwr affects field _ItmToHdr.Netwr;
+  //    field OrderQnty affects field _ItmToHdr.Netwr;
+  //    field OrderUuid affects field _ItmToHdr.Netwr; }
+
+  // Clean Core UI Strategy: Refresh the whole entity to ensure consistency
+  side effects
+  { field Netwr affects entity _ItmToHdr;
+//    field Netpr affects entity _ItmToHdr;
+    field OrderQnty affects entity _ItmToHdr;
+//    field OrderUuid affects entity _ItmToHdr;
+    }
+  use association _ItmToHdr { with draft; }
+  use association _ItmToSch { create; with draft; }
+}
+
+define behavior for ZSO_C_SCH alias ScheduleLine
+{
+  use update;
+  use delete;
+side effects {
+  field Bmeng affects entity _SchToItm; // Refresh Item when SchLine qty changes
+}
+  use association _SchToItm { with draft; }
+  use association _SchToHdr { with draft; }
+}

@@ -1,0 +1,78 @@
+@Metadata.layer: #CORE
+annotate entity ZSO_C_ITM with
+{
+
+
+  //  /* Optional: only if navigation to item object page is needed */
+  @UI.facet: [
+    {
+      id: 'General',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'General',
+      label: 'Item Details',
+      position: 10
+    },
+    {
+      id: 'Schedule',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_ItmToSch',
+      label: 'Schedule Lines',
+      position: 20
+    }
+  ]
+
+  /* ======== TABLE (MAIN USE CASE) ======== */
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 10 }]
+  Posnr;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 20 }]
+  Matnr;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 30 }]
+  Matkl;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 40 }]
+  OrderQnty;
+
+  /* Unit via semantics */
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 50 }]
+  Netpr;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 60 }]
+  Netwr;
+
+  /* Currency via semantics */
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'General', position: 70 }]
+  ItemStatus;
+
+  @UI.fieldGroup: [{ qualifier: 'General', position: 80 }]
+  ItemText;
+
+  //  /* ======== ADMIN ======== */
+  //
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 10 }]
+  createdby;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 20 }]
+  createdat;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 30 }]
+  lastchangedby;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 40 }]
+  lastchangedat;
+
+}

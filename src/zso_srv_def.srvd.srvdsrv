@@ -1,0 +1,6 @@
+@EndUserText.label: 'SO Service_Def'
+define service ZSO_SRV_DEF {
+  expose ZSO_C_HDR;
+  expose ZSO_C_ITM;
+  expose ZSO_C_SCH;
+}
